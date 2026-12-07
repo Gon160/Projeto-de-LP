@@ -1,5 +1,19 @@
 #include <stdio.h>
 
+void pedirVetor(int vetor[]) {
+    // Criação do vetor original    
+    for (int i = 0; i < 10; i++) {
+        // Pede um número ao utilizador e em seguida verifica se está entre 10 e 39
+        printf("Introduza um numero entre 10 e 39: ");
+        scanf("%d", &vetor[i]);
+        while (vetor[i] < 10 || vetor[i] > 39) {
+            while (getchar() != '\n'); // Verifica se o utilizador introduziu um valor inválido
+            printf("Valor invalido! Introduza novamente: ");
+            scanf("%d", &vetor[i]);
+        }
+    }
+}
+
 // Funcao que ordena um vetor por ordem crescente
 void ordenar(int vetor[], int ordenado[]) {
 
@@ -32,16 +46,8 @@ int main() {
     
     int produto = 0; // Guarda o resultado do produto interno
     
-    // Criação do vetor original    
-    for (int i = 0; i < 10; i++) {
-        // Pede um número ao utilizador e em seguida verifica se está entre 10 e 39
-        printf("Introduza um numero entre 10 e 39: ");
-        scanf("%d", &vetor[i]);
-        while (vetor[i] < 10 || vetor[i] > 39) {
-            printf("Valor invalido! Introduza novamente: ");
-            scanf("%d", &vetor[i]);
-        }
-    }
+    pedirVetor(vetor); // Chama a função que pede ao utilizador para introduzir os valores do vetor
+
     do {
         //Apresenta o menu de opções ao utilizador
         printf("\nMenu:\n");
@@ -91,13 +97,10 @@ int main() {
             case 3:
                 // Ponto 1 da versão mais elaborada
 
-                // Pede ao utilizador para introduzir 10 números para o segundo vetor
-                for (int i = 0; i < 10; i++) {
-                    printf("Introduza um numero: ");
-                    scanf("%d", &segundo_vetor[i]);
-                }
+                // Pede ao utilizador para introduzir os valores do segundo vetor
+                pedirVetor(segundo_vetor);
 
-                // Multiplica os elementos correspondentes dos dois vetores e soma o resultado ao produto interno
+                // 11Multiplica os elementos correspondentes dos dois vetores e soma o resultado ao produto interno
                 for (int i = 0; i < 10; i++) {
                     produto = produto + vetor[i] * segundo_vetor[i];
                 }
